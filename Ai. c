@@ -1,0 +1,55 @@
+#include <stdio.h>
+#include <string.h>
+#include <ctype.h>
+
+int sentiment_score(const char *text) {
+    // Basic keyword-based sentiment scoring
+    const char *negative_words[] = {
+        "sad", "anxious", "depressed", "tired", "overwhelmed",
+        "hopeless", "stress", "angry", "terrible", "bad"
+    };
+    const char *positive_words[] = {
+        "happy", "hopeful", "good", "proud", "calm",
+        "relaxed", "better", "great", "joy", "positive"
+    };
+
+    int neg_count = 0, pos_count = 0;
+
+    for (int i = 0; i < 10; i++) {
+        if (strstr(text, negative_words[i])) neg_count++;
+        if (strstr(text, positive_words[i])) pos_count++;
+    }
+
+    return pos_count - neg_count;
+}
+
+void analyze(const char *text) {
+    int score = sentiment_score(text);
+
+    printf("Input: %s\n", text);
+
+    if (score > 0)
+        printf("Sentiment: POSITIVE (score: %d)\n", score);
+    else if (score < 0)
+        printf("Sentiment: NEGATIVE (score: %d)\n", score);
+    else
+        printf("Sentiment: NEUTRAL (score: %d)\n", score);
+
+    printf("----------------------------------------\n");
+}
+
+int main() {
+    const char *samples[] = {
+        "I feel really anxious today and overwhelmed.",
+        "Things are getting better and I feel hopeful.",
+        "I am tired and depressed.",
+        "I had a good day and I am proud of myself."
+    };
+
+    printf("=== Mental Health Sentiment Analysis (C Program) ===\n\n");
+
+    for (int i = 0; i < 4; i++)
+        analyze(samples[i]);
+
+    return 0;
+}
